@@ -2,19 +2,16 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { useTranslations } from "next-intl";
 
 /**
  * Memoji as a tilted polaroid sticker pinned to the top-end corner of the
- * name, opposite the "Hello, I'm" greeting. Echoes the hero's hand-drawn
- * font + rotated annotations:
+ * name, opposite the "Hello, I'm" greeting.
  *
- * - A piece of "tape" holds the card; a handwritten caption sits underneath.
+ * - A piece of "tape" holds the card.
  * - Pops in on load, then idles statically without distracting shaking.
  * - Straightens upright and lifts smoothly on hover; honours prefers-reduced-motion.
  */
 export default function HeroAvatar({ delay = 0.35 }: { delay?: number }) {
-  const t = useTranslations("hero");
   const reduceMotion = useReducedMotion();
 
   return (
@@ -40,7 +37,7 @@ export default function HeroAvatar({ delay = 0.35 }: { delay?: number }) {
           stiffness: 260,
           damping: 22,
         }}
-        className="relative cursor-pointer rounded-[3px] bg-card p-2 pb-7 shadow-xl ring-1 ring-foreground/10 transition-shadow duration-300 hover:shadow-2xl"
+        className="relative cursor-pointer rounded-[3px] bg-card p-2 shadow-xl ring-1 ring-foreground/10 transition-shadow duration-300 hover:shadow-2xl"
       >
         {/* Strip of tape pinning the polaroid to the page */}
         <span
@@ -59,11 +56,6 @@ export default function HeroAvatar({ delay = 0.35 }: { delay?: number }) {
             className="size-full object-cover"
           />
         </div>
-
-        {/* Handwritten caption in the polaroid's bottom margin */}
-        <span className="font-hand absolute inset-x-0 bottom-1 text-center text-lg leading-none sm:text-xl">
-          {t("caption")}
-        </span>
       </motion.div>
     </motion.div>
   );

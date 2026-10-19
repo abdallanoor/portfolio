@@ -49,7 +49,7 @@ export default function Hero() {
       </div>
 
       {/* Call-to-action buttons — toward the bottom of the section */}
-      <div className="container mt-12 lg:mt-0 flex justify-center lg:justify-start">
+      <div className="container mt-12 lg:mt-0 flex justify-center">
         <ScrollReveal delay={0.8}>
           <HeroCta />
         </ScrollReveal>
