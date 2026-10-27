@@ -15,6 +15,7 @@ import {
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import LocaleSwitcher from "./locale-switcher";
+import { useLiquidGlass } from "@/lib/liquid-glass";
 
 // Dock pops in with a spring, then its children cascade in (stagger)
 const dockVariants: Variants = {
@@ -111,6 +112,8 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState("");
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const t = useTranslations("header");
+  const navRef = useRef<HTMLElement>(null);
+  const refracting = useLiquidGlass(navRef);
 
   const navItems = useMemo(
     () => [
@@ -189,11 +192,14 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 bottom-5 z-50 flex justify-center px-4 md:bottom-auto md:top-5">
       <motion.nav
+        ref={navRef}
         variants={dockVariants}
         initial="hidden"
         animate="show"
         onMouseLeave={() => setHoveredIndex(null)}
-        className="liquid-glass relative flex items-center gap-1 rounded-full p-1.5"
+        className={`liquid-glass relative flex items-center gap-1 rounded-full p-1.5 ${
+          refracting ? "lg-active" : ""
+        }`}
       >
         {navItems.map(({ name, href, Icon }, index) => {
           const isActive = activeSection === href.substring(1);
@@ -210,7 +216,7 @@ export default function Header() {
               className={`relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full transition-colors md:w-auto md:px-4 md:text-sm ${
                 isActive
                   ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+                  : "text-foreground/75 hover:text-foreground"
               }`}
             >
               {isActive && (

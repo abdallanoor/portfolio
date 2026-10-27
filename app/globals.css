@@ -231,6 +231,74 @@
   );
 }
 
+/* Specular rim — a 1px gradient ring (masked to the border only) that catches
+   light top-left and bottom-right, like the bevel on a real glass edge. */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.2) 30%,
+    rgba(255, 255, 255, 0.05) 60%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.dark .liquid-glass::after {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.06) 30%,
+    rgba(255, 255, 255, 0.02) 60%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+}
+
+/* Refracting variant (Chromium, fine pointer — see lib/liquid-glass.ts).
+   The SVG displacement map bends the backdrop at the rim, so the fill drops
+   right down to let the bent content actually show through. */
+.liquid-glass.lg-active {
+  /* Barely tinted — real glass is mostly clear. What sells it is the edge:
+     a hairline outline, a bright top lip, and a faint shadowed lower rim
+     (light bending away at the curve), not a milky fill. */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  border-color: transparent;
+  -webkit-backdrop-filter: var(--lg-filter);
+  backdrop-filter: var(--lg-filter);
+  box-shadow:
+    0 0 0 0.5px rgba(20, 16, 10, 0.12),
+    0 10px 28px -12px rgba(20, 16, 10, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 10px 14px -12px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 16px -12px rgba(20, 16, 10, 0.16);
+}
+.dark .liquid-glass.lg-active {
+  background: linear-gradient(
+    180deg,
+    rgba(40, 40, 45, 0.3) 0%,
+    rgba(24, 24, 27, 0.4) 100%
+  );
+  box-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    0 12px 32px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 10px 14px -12px rgba(255, 255, 255, 0.14),
+    inset 0 -10px 16px -12px rgba(0, 0, 0, 0.5);
+}
+
 /* Active highlight (nav + locale) — a clear glass lens, NOT a white chip.
    Mostly transparent so the blurred content shows through it; a diagonal
    sheen, bright rim and drop shadow read as a raised piece of glass. */
