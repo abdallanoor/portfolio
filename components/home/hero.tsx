@@ -6,38 +6,48 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import HeroName from "./hero-name";
 import HeroAvatar from "./hero-avatar";
 import HeroCta from "./hero-cta";
+import HeroControls from "./hero-controls";
 
 export default function Hero() {
   const t = useTranslations("hero");
 
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden pb-28 pt-10 lg:py-24"
-    >
+    // Same inset rounded panel as Projects, so the page has one consistent shape language
+    <section id="hero" className="p-3 md:p-6">
+      <div className="relative mx-auto flex min-h-[calc(100svh-1.5rem)] md:min-h-[calc(100svh-3rem)] max-w-[1400px] flex-col justify-between overflow-hidden rounded-[2rem] bg-section pb-16 pt-28 md:rounded-[2.5rem] lg:pb-24 lg:pt-32">
+        {/* Language + theme live here, pinned to the hero corner (replaces the floating nav) */}
+        <HeroControls />
       {/* Main content area — vertically centred in the available space */}
       <div className="container flex flex-1 items-center">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-20 lg:gap-12 xl:gap-24 w-full lg:py-0">
-          {/* Text block — Name and hand-drawn annotations */}
-          <div className="relative w-fit shrink-0 order-2 lg:order-1">
-            {/* "Hello, I'm" — tucked into the top-start, overlapping the name */}
-            <ScrollReveal className="absolute top-0 start-[5%] sm:start-[8%] z-10 -translate-y-[70%] rtl:-translate-y-[0%] xl:rtl:translate-y-[60%]">
-              <span className="font-hand inline-block text-xl max-sm:rtl:text-lg leading-none text-foreground sm:text-2xl md:text-3xl">
-                {t("greeting")}
-              </span>
-            </ScrollReveal>
+          {/* Text column — name block, then the CTAs right under it */}
+          <div className="order-2 lg:order-1 flex shrink-0 flex-col items-center lg:items-start">
+            {/* Text block — Name and hand-drawn annotations */}
+            <div className="relative w-fit">
+              {/* "Hello, I'm" — tucked into the top-start, overlapping the name */}
+              <ScrollReveal className="absolute top-0 start-[5%] sm:start-[8%] z-10 -translate-y-[70%] rtl:-translate-y-[0%] xl:rtl:translate-y-[60%]">
+                <span className="font-hand inline-block text-xl max-sm:rtl:text-lg leading-none text-foreground sm:text-2xl md:text-3xl">
+                  {t("greeting")}
+                </span>
+              </ScrollReveal>
 
-            {/* Oversized display name with staggered reveal on load */}
-            <HeroName name={t("name")} />
+              {/* Oversized display name with staggered reveal on load */}
+              <HeroName name={t("name")} />
 
-            {/* "software engineer" — tucked under the bottom-end of the name */}
-            <ScrollReveal
-              className="absolute bottom-0 end-[18%] z-10 translate-y-[70%] rtl:translate-y-[55%]"
-              delay={0.55}
-            >
-              <span className="font-hand inline-block text-xl max-sm:rtl:text-lg leading-none text-foreground sm:text-2xl md:text-3xl">
-                {t("role")}
-              </span>
+              {/* "software engineer" — tucked under the bottom-end of the name */}
+              <ScrollReveal
+                className="absolute bottom-0 end-[18%] z-10 translate-y-[70%] rtl:translate-y-[55%]"
+                delay={0.55}
+              >
+                <span className="font-hand inline-block text-xl max-sm:rtl:text-lg leading-none text-foreground sm:text-2xl md:text-3xl">
+                  {t("role")}
+                </span>
+              </ScrollReveal>
+            </div>
+
+            {/* Call-to-action buttons — grouped with the name they act on */}
+            <ScrollReveal delay={0.8} className="mt-12 sm:mt-14 lg:mt-12">
+              <HeroCta />
             </ScrollReveal>
           </div>
 
@@ -47,12 +57,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      {/* Call-to-action buttons — toward the bottom of the section */}
-      <div className="container mt-12 lg:mt-0 flex justify-center">
-        <ScrollReveal delay={0.8}>
-          <HeroCta />
-        </ScrollReveal>
       </div>
     </section>
   );

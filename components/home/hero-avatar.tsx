@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from "framer-motion";
  * name, opposite the "Hello, I'm" greeting.
  *
  * - A piece of "tape" holds the card.
- * - Pops in on load, then idles statically without distracting shaking.
+ * - Fades in on load, then idles statically.
  * - Straightens upright and lifts smoothly on hover; honours prefers-reduced-motion.
  */
 export default function HeroAvatar({ delay = 0.35 }: { delay?: number }) {
@@ -16,15 +16,10 @@ export default function HeroAvatar({ delay = 0.35 }: { delay?: number }) {
 
   return (
     <motion.div
-      // Outer element owns the entrance + resting tilt (0°). The inner card
-      // owns the hover transforms.
-      initial={
-        reduceMotion
-          ? false
-          : { opacity: 0, scale: 0.7, rotate: -10, y: -24, filter: "blur(8px)" }
-      }
-      animate={{ opacity: 1, scale: 1, rotate: 0, y: 0, filter: "blur(0px)" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      // Simple: fades in while rising a few pixels.
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay, ease: "easeOut" }}
       className="relative z-20 w-[clamp(9rem,24vw,14rem)] lg:w-[clamp(13rem,20vw,17rem)]"
     >
       <motion.div

@@ -157,6 +157,12 @@ export default function Header() {
         break;
       }
     }
+    // At the very bottom of the page a short last section (Contact) can never
+    // reach the top, so highlight it once the page can't scroll any further.
+    const last = sectionOffsets.current[sectionOffsets.current.length - 1];
+    const atBottom =
+      window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    if (last && atBottom) current = last.id;
     // Skip the state update (and the layout spring) when nothing changed.
     setActiveSection((prev) => (prev === current ? prev : current));
   }, []);

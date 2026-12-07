@@ -179,7 +179,7 @@ export default async function LocaleLayout({
             disableTransitionOnChange
           >
             <SmoothScroll>
-              <Header />
+              {/* <Header /> */}
               {children}
               <Footer />
             </SmoothScroll>

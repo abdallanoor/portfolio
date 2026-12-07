@@ -85,8 +85,12 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Hide the page scrollbar (scrolling still works) */
   html {
-    scrollbar-color: var(--border) var(--background);
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
   body {
     @apply bg-background text-foreground;
@@ -387,4 +391,18 @@ html.lenis body {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
+}
+
+/* View-transition wipes (theme + language): we animate the new snapshot's
+   clip-path from JS (lib/view-transition.ts), so turn off the default fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 0;
+}
+::view-transition-new(root) {
+  z-index: 1;
 }
