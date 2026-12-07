@@ -91,8 +91,8 @@
         "description": "An AI-powered forms and quizzes platform with an admin dashboard for managing and analyzing responses."
       },
       {
-        "title": "Riwayat Mushaf Management",
-        "description": "An internal workflow management platform for producing and authenticating digital Mushaf pages for each recitation."
+        "title": "Mushaf Management Platform",
+        "description": "An internal workflow management platform for producing and authenticating digital Mushaf pages for each Quranic recitation (Riwaya)."
       }
     ]
   },
