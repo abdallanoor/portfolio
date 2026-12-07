@@ -11,6 +11,23 @@ export default function Projects() {
       year: "2026",
       status: "in-development",
       featured: true,
+      // Internal tool: no public links on purpose
+      title: t("list.11.title"),
+      description: t("list.11.description"),
+      technologies: [
+        "nextjs",
+        "supabase",
+        "postgresql",
+        "drizzle",
+        "tailwindcss",
+        "zod",
+        "typescript",
+      ],
+    },
+    {
+      year: "2026",
+      status: "in-development",
+      featured: true,
       projectUrl: "https://tsforms.com",
       title: t("list.10.title"),
       description: t("list.10.description"),
@@ -197,23 +214,26 @@ export default function Projects() {
   ];
 
   return (
-    <section className="relative bg-section" id="projects">
-      <div className="section container">
-        <div className="md:col-span-2 md:sticky md:top-20 md:self-start">
-          <ScrollReveal width="100%" delay={0.4}>
-            <SectionHeader title={t("title")} description={t("description")} />
-          </ScrollReveal>
-        </div>
-        <div className="md:col-span-3">
-          <ScrollReveal width="100%" delay={0.6}>
-            <div className="grid grid-cols-1 gap-6">
-              {projectsData.map((project, i) => (
-                <ScrollReveal key={i} width="100%">
-                  <ProjectCard project={project} />
-                </ScrollReveal>
-              ))}
-            </div>
-          </ScrollReveal>
+    <section className="relative -my-4 px-3 md:-my-8 md:px-6" id="projects">
+      {/* Inset panel with rounded corners instead of a full-bleed band */}
+      <div className="mx-auto max-w-[1400px] rounded-[2rem] bg-section md:rounded-[2.5rem]">
+        <div className="section container py-10 md:py-14 lg:py-16">
+          <div className="md:col-span-2 md:sticky md:top-20 md:self-start">
+            <ScrollReveal width="100%" delay={0.4}>
+              <SectionHeader title={t("title")} description={t("description")} />
+            </ScrollReveal>
+          </div>
+          <div className="md:col-span-3">
+            <ScrollReveal width="100%" delay={0.6}>
+              <div className="grid grid-cols-1 gap-6">
+                {projectsData.map((project, i) => (
+                  <ScrollReveal key={i} width="100%">
+                    <ProjectCard project={project} />
+                  </ScrollReveal>
+                ))}
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </div>
     </section>
