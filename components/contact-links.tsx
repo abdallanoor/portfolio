@@ -1,18 +1,9 @@
 "use client";
 
-import type React from "react";
-import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
-import {
-  Mail01Icon,
-  Linkedin01Icon,
-  GithubIcon,
-  WhatsappIcon,
-  InstagramIcon,
-  CopyIcon,
-  CheckCheckIcon,
-} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   motion,
   useInView,
@@ -20,190 +11,142 @@ import {
   type Variants,
 } from "framer-motion";
 
-interface ContactLink {
-  icon: IconSvgElement;
-  label: string;
-  value: string;
-  href: string;
-  copyable?: boolean;
-}
+const EMAIL = "abdallaahnoor@gmail.com";
+const [EMAIL_USER, EMAIL_DOMAIN] = EMAIL.split("@");
+const WHATSAPP_URL = "https://wa.me/201025047619";
 
 interface ContactLinksProps {
   /**
    * When the staggered reveal begins, in seconds. Kept in sync with the
-   * surrounding section timeline (header 0.4 → links → form 0.8) so the links
-   * cascade in right after the header and finish as the form arrives.
+   * surrounding section timeline (header 0.4 → rows 0.6).
    */
   delay?: number;
 }
 
-// Per-item reveal mirrors <ScrollReveal /> (y: 8, blur: 4, easeOut, 0.4s) so
+// Per-row reveal mirrors <ScrollReveal /> (y: 8, blur: 4, easeOut, 0.4s) so
 // every animated block across sections shares the same motion "feel".
-const itemVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 8,
-    filter: "blur(4px)",
-  },
+const rowVariants: Variants = {
+  hidden: { opacity: 0, y: 8, filter: "blur(4px)" },
   show: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: {
-      duration: 0.4,
-      ease: "easeOut",
-    },
+    transition: { duration: 0.4, ease: "easeOut" },
   },
 };
 
-// `delayChildren` is supplied via `custom` so the parent can adapt the start
-// time to its own timeline without changing the shared stagger rhythm.
-const containerVariants: Variants = {
+const listVariants: Variants = {
   hidden: {},
   show: (delay: number) => ({
-    transition: {
-      staggerChildren: 0.05,
-      delayChildren: delay,
-    },
+    transition: { staggerChildren: 0.1, delayChildren: delay },
   }),
 };
 
+// Plain text link: no decoration at rest, a thin underline on hover / focus.
+const linkClass =
+  "rounded-sm underline decoration-transparent decoration-1 underline-offset-[0.3em] transition-colors hover:decoration-foreground/50 focus-visible:decoration-foreground/50 focus-visible:outline-2 focus-visible:outline-offset-4";
+
+// External link with a small ↗ — visible on touch screens where there's no hover.
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group/link inline-flex items-center gap-0.5 ${linkClass}`}
+    >
+      {children}
+      <HugeiconsIcon
+        icon={ArrowUpRight01Icon}
+        className="size-3.5 text-muted-foreground transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+      />
+    </a>
+  );
+}
+
 export default function ContactLinks({ delay = 0.6 }: ContactLinksProps) {
   const t = useTranslations("contact");
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-10% 0px" });
+  const listRef = useRef<HTMLDListElement>(null);
+  const isInView = useInView(listRef, { once: true, margin: "-10% 0px" });
   const shouldReduceMotion = useReducedMotion();
 
-  const contactLinks: ContactLink[] = [
+  const mailto = `mailto:${EMAIL}`;
+
+  const profiles = [
+    { label: t("links.linkedin"), href: "https://linkedin.com/in/abdallahnoor" },
+    { label: t("links.github"), href: "https://github.com/abdallanoor" },
     {
-      icon: Mail01Icon,
-      label: t("links.email"),
-      value: "abdallaahnoor@gmail.com",
-      href: "mailto:abdallaahnoor@gmail.com",
-      copyable: true,
-    },
-    {
-      icon: Linkedin01Icon,
-      label: t("links.linkedin"),
-      value: "abdallahnoor",
-      href: "https://linkedin.com/in/abdallahnoor",
-    },
-    {
-      icon: GithubIcon,
-      label: t("links.github"),
-      value: "abdallanoor",
-      href: "https://github.com/abdallanoor",
-    },
-    {
-      icon: InstagramIcon,
       label: t("links.instagram"),
-      value: "abdallahanoor",
       href: "https://www.instagram.com/abdallahanoor",
-    },
-    {
-      icon: WhatsappIcon,
-      label: t("links.whatsapp"),
-      value: "+20 (10) 2504 7619",
-      href: "https://wa.me/201025047619",
     },
   ];
 
-  const handleCopy = async (value: string, index: number) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedIndex(index);
-      setTimeout(() => setCopiedIndex(null), 2000);
-    } catch (err) {
-      console.error("Failed to copy:", err);
-    }
-  };
+  // Label / value rows, like the contact block at the end of a letter.
+  const rows: { term: string; value: ReactNode }[] = [
+    {
+      term: t("labels.email"),
+      value: (
+        // <wbr> after the "@": on very small phones (~320px) the address
+        // breaks cleanly into "name@ / gmail.com" instead of overflowing.
+        <a href={mailto} dir="ltr" className={linkClass}>
+          {EMAIL_USER}@<wbr />
+          {EMAIL_DOMAIN}
+        </a>
+      ),
+    },
+    {
+      term: t("labels.whatsapp"),
+      value: (
+        // Link only — the phone number itself isn't shown on the page
+        <ExternalLink href={WHATSAPP_URL}>{t("whatsappLink")}</ExternalLink>
+      ),
+    },
+    {
+      term: t("labels.profiles"),
+      value: (
+        <span className="flex flex-wrap gap-x-4 gap-y-1 lg:gap-x-6">
+          {profiles.map((p) => (
+            <ExternalLink key={p.href} href={p.href}>
+              {p.label}
+            </ExternalLink>
+          ))}
+        </span>
+      ),
+    },
+  ];
 
-  const renderLink = (link: ContactLink, index: number) => {
-    const IconComponent = link.icon;
-    const isCopied = copiedIndex === index;
+  const motionProps = shouldReduceMotion
+    ? {}
+    : {
+        variants: listVariants,
+        custom: delay,
+        initial: "hidden",
+        animate: isInView ? "show" : "hidden",
+      };
+  const rowProps = shouldReduceMotion ? {} : { variants: rowVariants };
 
-    if (link.copyable) {
-      return (
-        <button
-          onClick={() => handleCopy(link.value, index)}
-          aria-label={`${link.label}: ${link.value}`}
-          className="group flex items-center gap-2 py-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 transition-all duration-300 w-full text-start cursor-pointer"
-        >
-          <div className="p-3 bg-muted/50 text-muted-foreground rounded-full flex items-center justify-center transition-colors duration-200 group-hover:bg-muted group-hover:text-foreground">
-            <HugeiconsIcon icon={IconComponent} className="size-4" />
-          </div>
-          <div className="flex flex-col flex-1">
-            <span className="text-sm text-muted-foreground">{link.label}</span>
-            <span dir="ltr" className="text-xs font-thmanyah-sans">
-              {link.value}
-            </span>
-          </div>
-          <div>
-            {isCopied ? (
-              <HugeiconsIcon
-                icon={CheckCheckIcon}
-                className="size-3 text-primary animate-in zoom-in-50 duration-200"
-              />
-            ) : (
-              <HugeiconsIcon
-                icon={CopyIcon}
-                className="size-3 text-muted-foreground group-hover:text-foreground transition-colors"
-              />
-            )}
-          </div>
-        </button>
-      );
-    }
-
-    return (
-      <a
-        href={link.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${link.label}: ${link.value}`}
-        className="group flex items-center gap-2 py-1 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 transition-all duration-300"
-      >
-        <div
-          className={`p-3 bg-muted/50 text-muted-foreground rounded-full flex items-center justify-center transition-colors duration-200 group-hover:bg-muted group-hover:text-foreground`}
-        >
-          <HugeiconsIcon icon={IconComponent} className="size-4" />
-        </div>
-        <div className="flex flex-col">
-          <span className="text-sm text-muted-foreground">{link.label}</span>
-          <span dir="ltr" className="text-xs font-thmanyah-sans">
-            {link.value}
-          </span>
-        </div>
-      </a>
-    );
-  };
-
-  // Respect users who opt out of motion: render the links statically.
-  if (shouldReduceMotion) {
-    return (
-      <div ref={containerRef} className="space-y-1">
-        {contactLinks.map((link, index) => (
-          <div key={index}>{renderLink(link, index)}</div>
-        ))}
-      </div>
-    );
-  }
-
+  // One shared label column (subgrid): it sizes to the longest label in either
+  // language, so every value starts on the same line in EN and AR.
   return (
-    <motion.div
-      ref={containerRef}
-      className="space-y-1"
-      variants={containerVariants}
-      custom={delay}
-      initial="hidden"
-      animate={isInView ? "show" : "hidden"}
+    <motion.dl
+      ref={listRef}
+      className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 divide-y divide-border md:grid-cols-[minmax(6rem,auto)_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[minmax(7rem,auto)_minmax(0,1fr)] lg:gap-x-10"
+      {...motionProps}
     >
-      {contactLinks.map((link, index) => (
-        <motion.div key={index} variants={itemVariants}>
-          {renderLink(link, index)}
+      {rows.map((row) => (
+        <motion.div
+          key={row.term}
+          {...rowProps}
+          className="group col-span-2 grid grid-cols-subgrid items-baseline py-4 first:pt-0 last:pb-0 md:py-5"
+        >
+          <dt className="text-sm text-muted-foreground transition-colors group-has-[a:hover]:text-foreground">
+            {row.term}
+          </dt>
+          <dd className="font-thmanyah-serif-text text-base text-foreground lg:text-lg">
+            {row.value}
+          </dd>
         </motion.div>
       ))}
-    </motion.div>
+    </motion.dl>
   );
 }
