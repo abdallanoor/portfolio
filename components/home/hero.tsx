@@ -19,7 +19,7 @@ export default function Hero() {
         <HeroControls />
       {/* Main content area — vertically centred in the available space */}
       <div className="container flex flex-1 items-center">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-20 lg:gap-12 xl:gap-24 w-full lg:py-0">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-16 sm:gap-20 lg:gap-12 xl:gap-24 w-full lg:py-0">
           {/* Text column — name block, then the CTAs right under it */}
           <div className="order-2 lg:order-1 flex shrink-0 flex-col items-center lg:items-start">
             {/* Text block — Name and hand-drawn annotations */}
@@ -45,8 +45,10 @@ export default function Hero() {
               </ScrollReveal>
             </div>
 
-            {/* Call-to-action buttons — grouped with the name they act on */}
-            <ScrollReveal delay={0.8} className="mt-12 sm:mt-14 lg:mt-12">
+            {/* Call-to-action buttons. Below lg these margins make the visible gap
+                match the photo-to-name gap (Arabic marks overhang the text box,
+                so it needs its own values). */}
+            <ScrollReveal delay={0.8} className="mt-16 sm:mt-20 lg:mt-12 max-sm:rtl:mt-17 sm:max-lg:rtl:mt-14">
               <HeroCta />
             </ScrollReveal>
           </div>

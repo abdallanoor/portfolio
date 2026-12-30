@@ -12,7 +12,7 @@ export default function Footer() {
   }).format(new Date().getFullYear());
 
   return (
-    <footer className="pb-24 md:pb-0">
+    <footer>
       <div className="container flex flex-col items-center gap-3 py-8 text-sm text-muted-foreground">
         {/* Same scroll fade-in as the other sections. margin "0px" because the
             footer sits at the very bottom of the page, where the default -10%
