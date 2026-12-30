@@ -25,7 +25,7 @@ export default function Hero() {
             {/* Text block — Name and hand-drawn annotations */}
             <div className="relative w-fit">
               {/* "Hello, I'm" — tucked into the top-start, overlapping the name */}
-              <ScrollReveal className="absolute top-0 start-[5%] sm:start-[8%] z-10 -translate-y-[70%] rtl:-translate-y-[0%] xl:rtl:translate-y-[60%]">
+              <ScrollReveal className="absolute top-0 start-[5%] sm:start-[8%] z-10 -translate-y-[70%] rtl:-translate-y-[0%] max-sm:rtl:-translate-y-[60%] xl:rtl:translate-y-[60%]">
                 <span className="font-hand inline-block text-xl max-sm:rtl:text-lg leading-none text-foreground sm:text-2xl md:text-3xl">
                   {t("greeting")}
                 </span>
@@ -36,7 +36,7 @@ export default function Hero() {
 
               {/* "software engineer" — tucked under the bottom-end of the name */}
               <ScrollReveal
-                className="absolute bottom-0 end-[18%] z-10 translate-y-[70%] rtl:translate-y-[55%]"
+                className="absolute bottom-0 end-[18%] z-10 translate-y-[70%] rtl:translate-y-[55%] max-sm:rtl:translate-y-[110%]"
                 delay={0.55}
               >
                 <span className="font-hand inline-block text-xl max-sm:rtl:text-lg leading-none text-foreground sm:text-2xl md:text-3xl">

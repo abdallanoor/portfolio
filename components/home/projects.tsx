@@ -9,9 +9,9 @@ export default function Projects() {
   const projectsData: ProjectData[] = [
     {
       year: "2026",
-      status: "in-development",
+      status: "active",
       featured: true,
-      // Internal tool: no public links on purpose
+      projectUrl: "https://riwayat-quran.vercel.app/",
       title: t("list.11.title"),
       description: t("list.11.description"),
       technologies: [

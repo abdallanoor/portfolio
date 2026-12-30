@@ -4,9 +4,10 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useLocale } from "next-intl";
 import { useMemo } from "react";
 
-// Each unit fades + slides up (transform/opacity only).
+// Always one line: each letter is an inline-block, so a wrap could split a word
+// ("Abdallah No / or"). The vw sizes keep the full name inside narrow phones.
 const NAME_CLASS =
-  "font-sans text-[clamp(3.2rem,10.5vw,7.2rem)] font-black leading-[0.92] rtl:leading-[1.1] tracking-tighter text-primary rtl:text-[clamp(4.6rem,14.5vw,10rem)] lg:whitespace-nowrap";
+  "font-sans text-[clamp(2rem,10.5vw,7.2rem)] font-black leading-[0.92] rtl:leading-[1.1] tracking-tighter text-primary rtl:text-[clamp(2.75rem,14.5vw,10rem)] whitespace-nowrap";
 
 /**
  * Staggered display name (#3): letters appear one after another on load.
@@ -73,7 +74,7 @@ export default function HeroName({ name }: { name: string }) {
       <span aria-hidden className="block">
         {tokens.map((token, i) =>
           /^\s+$/.test(token) ? (
-            // Breakable whitespace between units (lets the name wrap if needed)
+            // Plain space between words
             " "
           ) : (
             <motion.span
